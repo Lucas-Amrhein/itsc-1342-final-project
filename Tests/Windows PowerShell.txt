@@ -1,0 +1,176 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\amrhe\OneDrive\Desktop\Code> dir
+
+
+    Directory: C:\Users\amrhe\OneDrive\Desktop\Code
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----         12/7/2026  10:24 PM           3262 solution.py
+-a----         12/7/2026  10:35 PM            238 try_it.py
+
+
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\try_it.py
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\try_it.py", line 6, in <module>
+    print(inv.fetch_file('network_capture.json')[:300])
+          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\solution.py", line 19, in fetch_file
+    with urllib.request.urlopen(url) as response:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\amrhe\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\amrhe\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 495, in open
+    response = meth(req, response)
+  File "C:\Users\amrhe\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\amrhe\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\amrhe\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 466, in _call_chain
+    result = func(*args)
+  File "C:\Users\amrhe\AppData\Local\Python\pythoncore-3.15-64\Lib\urllib\request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\try_it.py
+[
+  {
+    "frame_id": 101,
+    "protocol_tag": "DNS",
+    "raw_stream": "QUERY A sec-ops.local 10.0.0.53"
+  },
+  {
+    "frame_id": 102,
+    "protocol_tag": "TCP",
+    "raw_stream": "AUTH_LEAK: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7test123 test_user@dev.local"
+  },
+  {
+    "frame_id": 103,
+    "pro
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\try_it.py
+[
+  {
+    "frame_id": 101,
+    "protocol_tag": "DNS",
+    "raw_stream": "QUERY A sec-ops.local 10.0.0.53"
+  },
+  {
+    "frame_id": 102,
+    "protocol_tag": "TCP",
+    "raw_stream": "AUTH_LEAK: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7test123 test_user@dev.local"
+  },
+  {
+    "frame_id": 103,
+    "pro
+PS C:\Users\amrhe\OneDrive\Desktop\Code> dir
+
+
+    Directory: C:\Users\amrhe\OneDrive\Desktop\Code
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----         12/7/2026  11:09 PM                __pycache__
+-a----         12/7/2026  11:23 PM           3770 solution.py
+-a----         12/7/2026  10:45 PM            263 try_it.py
+
+
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\solution.py
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\solution.py", line 79, in <module>
+    secret, date_str = inv.stage3_parse_log(evt)
+    ^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\solution.py
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\solution.py", line 79, in <module>
+    secret, date_str = inv.stage3_parse_log(evt)
+    ^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\test_solution.py", line 16, in <module>
+    assert event_id == 'EVT-8492', f"Stage 2 Failed: Expected 'EVT-8492', got '{event_id}'"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stage 2 Failed: Expected 'EVT-8492', got 'None'
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\test_solution.py", line 16, in <module>
+    assert event_id == 'EVT-8492', f"Stage 2 Failed: Expected 'EVT-8492', got '{event_id}'"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stage 2 Failed: Expected 'EVT-8492', got 'None'
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\solution.py
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\solution.py", line 85, in <module>
+    secret, date_str = inv.stage3_parse_log(evt)
+    ^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\test_solution.py", line 16, in <module>
+    assert event_id == 'EVT-8492', f"Stage 2 Failed: Expected 'EVT-8492', got '{event_id}'"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stage 2 Failed: Expected 'EVT-8492', got 'None'
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+[PASS] Stage 2 Complete (80% Milestone)
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\test_solution.py", line 19, in <module>
+    secret_key, clean_date = inv.stage3_parse_log(event_id)
+    ^^^^^^^^^^^^^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+[PASS] Stage 2 Complete (80% Milestone)
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\test_solution.py", line 20, in <module>
+    assert secret_key == 'EXFIL_KEY_99X', f"Stage 3 Failed: Expected 'EXFIL_KEY_99X', got '{secret_key}'"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stage 3 Failed: Expected 'EXFIL_KEY_99X', got 'None'
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+[PASS] Stage 2 Complete (80% Milestone)
+[PASS] Stage 3 Complete (90% Milestone)
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\test_solution.py", line 27, in <module>
+    assert actual_hash == expected_hash, f'Stage 4 Failed: SHA-256 hash mismatch.'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stage 4 Failed: SHA-256 hash mismatch.
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+[PASS] Stage 2 Complete (80% Milestone)
+[PASS] Stage 3 Complete (90% Milestone)
+Traceback (most recent call last):
+  File "C:\Users\amrhe\OneDrive\Desktop\Code\test_solution.py", line 27, in <module>
+    assert actual_hash == expected_hash, f'Stage 4 Failed: SHA-256 hash mismatch.'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Stage 4 Failed: SHA-256 hash mismatch.
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+[PASS] Stage 2 Complete (80% Milestone)
+[PASS] Stage 3 Complete (90% Milestone)
+[PASS] Stage 4 Complete (100% Milestone)
+
+ALL UNIT TESTS PASSED - FINAL PROJECT READY FOR CHAIN-OF-CUSTODY EXECUTION!
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\test_solution.py
+[PASS] Stage 1 Complete (70% Milestone)
+[PASS] Stage 2 Complete (80% Milestone)
+[PASS] Stage 3 Complete (90% Milestone)
+[PASS] Stage 4 Complete (100% Milestone)
+
+ALL UNIT TESTS PASSED - FINAL PROJECT READY FOR CHAIN-OF-CUSTODY EXECUTION!
+PS C:\Users\amrhe\OneDrive\Desktop\Code> python .\solution.py
+Analyst Badge ID : 100582837
+Compromised User : m_vance
+Event Reference  : EVT-8492
+Exfiltrated Key  : EXFIL_KEY_99X (Date: 2026-11-18)
+FINAL SHA256 FLAG: a1f3743f59c44a68e032df0ea1f35734abb73f3c61d318d2eb2b2b21de944935
+PS C:\Users\amrhe\OneDrive\Desktop\Code>
